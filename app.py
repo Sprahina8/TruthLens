@@ -6,6 +6,8 @@ import traceback
 import streamlit as st
 from openai import OpenAI
 
+from review import ReviewReport, ReviewUnavailable, review_article
+
 
 def safe_error_details(error, client=None):
     """Keep diagnostic details without printing credentials or request headers."""
@@ -91,6 +93,7 @@ article = st.text_area(
 )
 
 if st.button("🔍 开始智能审查"):
+    st.session_state.pop("review_result", None)
     if not article.strip():
         st.warning("请先输入需要分析的文章！")
     elif len(api_key) < 20:
@@ -103,30 +106,42 @@ if st.button("🔍 开始智能审查"):
             try:
                 client = OpenAI(api_key=api_key)
 
-                response = client.responses.create(
-                    model="gpt-4.1-mini",
-                    instructions="""你是TruthLens逻辑审查助手。
-请审查用户提供的文章，重点检查：
-1. 前后表述是否自相矛盾
-2. 数字、比例及计算是否存在冲突
-3. 结论是否有充分的论据支持
-4. 是否存在明显的逻辑推理漏洞
+                report = review_article(client, article)
+                st.session_state["review_result"] = {
+                    "article": article,
+                    "report": report.model_dump(),
+                }
 
-请用中文输出：
-一、审查结论
-二、发现的问题（引用原文并解释）
-三、修改建议
-
-如果没有发现明显问题，请明确说明。
-不要编造事实，不要将无法核实的内容直接判定为虚假。""",
-                    input=article
-                )
-
-                st.success("智能审查完成！")
-                st.markdown(response.output_text)
-
+            except ReviewUnavailable as e:
+                st.warning(str(e))
             except Exception as e:
                 status = getattr(e, "status_code", None)
                 st.error(f"API调用失败（HTTP {status}）" if status else "API调用失败")
                 with st.expander("查看错误详情（密钥已隐藏）", expanded=True):
                     st.code(safe_error_details(e, client), language="text")
+
+
+saved_result = st.session_state.get("review_result")
+if saved_result is not None:
+    if saved_result["article"] != article:
+        st.info("文章已修改，请重新点击“开始智能审查”查看这篇文章的结果。")
+    else:
+        report = ReviewReport.model_validate(saved_result["report"])
+        st.success("智能审查完成！")
+        st.subheader("审查结论")
+        st.text(report.summary)
+        st.caption("结果仅针对当前文章中的逻辑与表达，未核验外部事实，请结合原文人工复核。")
+        st.metric("发现的疑似问题", len(report.issues))
+        if not report.issues:
+            st.info("未发现明显逻辑问题。这不代表文章中的所有事实均已证实。")
+        for number, issue in enumerate(report.issues, start=1):
+            with st.container(border=True):
+                st.subheader(f"问题 {number} · {issue.category}")
+                st.markdown("**原文引用**")
+                st.text(issue.quote)
+                if not issue.quote.strip() or issue.quote not in article:
+                    st.warning("此引用未能在原文中逐字匹配，请核对后再采纳。")
+                st.markdown("**原因解释**")
+                st.text(issue.explanation)
+                st.markdown("**修改建议**")
+                st.text(issue.suggestion)
