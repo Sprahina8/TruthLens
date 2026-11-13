@@ -120,6 +120,36 @@ class PageTests(unittest.TestCase):
         self.assertTrue(self.page.warning)
         self.assertFalse(self.page.success)
 
+    def test_local_check_works_without_key_or_api(self):
+        self.page.sidebar.text_input[0].set_value("")
+        self.page.button(key="check_numbers").click().run()
+        self.assertFalse(self.page.exception)
+        self.client.responses.parse.assert_not_called()
+        self.assertIn("8 ÷ 10 × 100% = 80%", [item.value for item in self.page.code])
+        self.assertTrue(any("数值不一致" in item.value for item in self.page.markdown))
+        self.assertFalse(self.page.error)
+
+    def test_local_check_updates_and_hides_stale_formula(self):
+        self.page.button(key="check_numbers").click().run()
+        self.page.text_area[0].set_value(ARTICLE.replace("90%", "80%")).run()
+        self.assertFalse(self.page.code)
+        self.page.button(key="check_numbers").click().run()
+        self.assertFalse(self.page.exception)
+        self.assertTrue(any("✅ 数值一致" in item.value for item in self.page.markdown))
+
+    def test_local_check_survives_api_failure(self):
+        self.client.responses.parse.side_effect = RuntimeError("test failure")
+        self.submit()
+        self.assertEqual(len(self.page.error), 1)
+        self.assertIn("8 ÷ 10 × 100% = 80%", [item.value for item in self.page.code])
+
+    def test_unsupported_sentence_is_explicit(self):
+        self.page.text_area[0].set_value("文章没有可计算的比例。")
+        self.page.button(key="check_numbers").click().run()
+        self.assertFalse(self.page.exception)
+        self.assertTrue(any("暂未匹配" in item.value for item in self.page.caption))
+        self.assertFalse(self.page.code)
+
 
 if __name__ == "__main__":
     unittest.main()

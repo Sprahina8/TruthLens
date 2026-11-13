@@ -7,6 +7,7 @@ import streamlit as st
 from openai import OpenAI
 
 from review import ReviewReport, ReviewUnavailable, review_article
+from numeric_check import EXAMPLE, SCOPE, check_pass_rates
 
 
 def safe_error_details(error, client=None):
@@ -94,6 +95,9 @@ article = st.text_area(
 
 if st.button("🔍 开始智能审查"):
     st.session_state.pop("review_result", None)
+    st.session_state.pop("numeric_article", None)
+    if article.strip():
+        st.session_state["numeric_article"] = article
     if not article.strip():
         st.warning("请先输入需要分析的文章！")
     elif len(api_key) < 20:
@@ -121,6 +125,37 @@ if st.button("🔍 开始智能审查"):
                     st.code(safe_error_details(e, client), language="text")
 
 
+if st.button("🧮 仅校验数字（无需密钥）", key="check_numbers"):
+    st.session_state.pop("numeric_article", None)
+    if article.strip():
+        st.session_state["numeric_article"] = article
+    else:
+        st.warning("请先输入需要校验的文章！")
+
+with st.expander("数值校验支持哪些句式？"):
+    st.text(SCOPE)
+    st.text("示例：" + EXAMPLE)
+
+numeric_article = st.session_state.get("numeric_article")
+if numeric_article is not None:
+    if numeric_article != article:
+        st.info("文章已修改，请重新审查或校验数字，查看当前文章的结果。")
+    else:
+        checks = check_pass_rates(numeric_article)
+        st.subheader("独立数值校验")
+        st.caption("由本地 Python 根据原文计算，无需 API。此处结果与下方 AI 判断分别展示。")
+        if not checks:
+            st.caption("暂未匹配支持的完整句式，不能据此判断文章中的数字正确。展开上方说明查看示例。")
+        else:
+            labels = {"match": "✅ 数值一致", "mismatch": "❌ 数值不一致", "invalid": "⚠️ 数据无法计算"}
+            for index, check in enumerate(checks, start=1):
+                with st.container(border=True):
+                    st.markdown(f"**数值校验 {index} · {labels[check.status]}**")
+                    st.text("原文：" + check.quote)
+                    if check.formula:
+                        st.code(check.formula, language="text")
+                    st.text(check.explanation)
+
 saved_result = st.session_state.get("review_result")
 if saved_result is not None:
     if saved_result["article"] != article:
@@ -128,12 +163,12 @@ if saved_result is not None:
     else:
         report = ReviewReport.model_validate(saved_result["report"])
         st.success("智能审查完成！")
-        st.subheader("审查结论")
+        st.subheader("AI 审查结论")
         st.text(report.summary)
         st.caption("结果仅针对当前文章中的逻辑与表达，未核验外部事实，请结合原文人工复核。")
-        st.metric("发现的疑似问题", len(report.issues))
+        st.metric("AI 发现的疑似问题", len(report.issues))
         if not report.issues:
-            st.info("未发现明显逻辑问题。这不代表文章中的所有事实均已证实。")
+            st.info("AI 未发现明显逻辑问题。请同时查看独立数值校验；这不代表文章中的所有事实均已证实。")
         for number, issue in enumerate(report.issues, start=1):
             with st.container(border=True):
                 st.subheader(f"问题 {number} · {issue.category}")
