@@ -62,7 +62,7 @@ class PageTests(unittest.TestCase):
         self.page.text_area[0].set_value(ARTICLE)
 
     def submit(self):
-        self.page.button[0].click().run()
+        self.page.button(key="review_article").click().run()
         self.assertFalse(self.page.exception)
 
     def test_cards_persist_and_edited_article_hides_old_report(self):
@@ -85,6 +85,17 @@ class PageTests(unittest.TestCase):
         self.submit()
         self.assertEqual(self.page.metric[0].value, "0")
         self.assertIn("未发现明显逻辑问题", self.page.info[0].value)
+
+    def test_examples_replace_input_clear_results_and_do_not_call_api(self):
+        self.submit()
+        for name, fragment in (("正确文本", "80%"), ("逻辑矛盾", "16周岁"), ("数字冲突", "90%")):
+            self.page.button(key="example_" + name).click().run()
+            self.assertFalse(self.page.exception)
+            self.assertIn(fragment, self.page.text_area[0].value)
+            self.assertFalse(self.page.metric)
+            self.assertFalse(self.page.code)
+            self.assertFalse(self.page.success)
+        self.client.responses.parse.assert_called_once()
 
     def test_unmatched_quote_is_flagged(self):
         invalid_quote = REPORT.model_copy(deep=True)
