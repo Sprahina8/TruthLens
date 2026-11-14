@@ -1,0 +1,28 @@
+Looking in indexes: https://pypi.tuna.tsinghua.edu.cn/simple
+Processing [isolated-reproduction]\wheelhouse\streamlit-1.67.0-py3-none-any.whl (from -r requirements.txt (line 1))
+Processing [isolated-reproduction]\wheelhouse\openai-3.49.0-py3-none-any.whl (from -r requirements.txt (line 2))
+Collecting pydantic==2.13.4 (from -r requirements.txt (line 3))
+  Downloading pydantic-2.13.4-py3-none-any.whl (472 kB)
+Processing [isolated-reproduction]\wheelhouse\altair-6.3.0-py3-none-any.whl (from streamlit==1.67.0->-r requirements.txt (line 1))
+Collecting click<9,>=7.0 (from streamlit==1.67.0->-r requirements.txt (line 1))
+  Downloading click-8.5.1-py3-none-any.whl (126 kB)
+Processing [isolated-reproduction]\wheelhouse\numpy-2.5.4-cp314-cp314-win_amd64.whl (from streamlit==1.67.0->-r requirements.txt (line 1))
+Collecting packaging>=20 (from streamlit==1.67.0->-r requirements.txt (line 1))
+  Downloading packaging-26.3-py3-none-any.whl (129 kB)
+Processing [isolated-reproduction]\wheelhouse\pandas-3.1.1-cp314-cp314-win_amd64.whl (from streamlit==1.67.0->-r requirements.txt (line 1))
+Processing [isolated-reproduction]\wheelhouse\pillow-13.0.0-cp314-cp314-win_amd64.whl (from streamlit==1.67.0->-r requirements.txt (line 1))
+INFO: pip is looking at multiple versions of streamlit to determine which version is compatible with other requirements. This could take a while.
+ERROR: Cannot install -r requirements.txt (line 1) because these package versions have conflicting dependencies.
+
+The conflict is caused by:
+    streamlit 1.67.0 depends on pydeck<1 and >=0.8.0b4
+    The user requested (constraint) pydeck (from file:///C:/Users/%E5%86%AF%E5%AD%90%E7%8E%A5/Documents/Codex/2026-11-12/referenced-chatgpt-conversation-this-is-an/work/reproduction-2026-11-14/wheelhouse/pydeck-0.9.3-py2-none-any.whl)
+
+Additionally, some packages in these conflicts have no matching distributions available for your environment:
+    pydeck
+
+To fix this you could try to:
+1. loosen the range of package versions you've specified
+2. remove package versions to allow pip to attempt to solve the dependency conflict
+
+ERROR: ResolutionImpossible: for help visit https://pip.pypa.io/en/latest/topics/dependency-resolution/#dealing-with-dependency-conflicts
