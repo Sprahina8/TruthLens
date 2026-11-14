@@ -11,6 +11,14 @@
 
 尚未接入外部事实检索。AI 判断与本地计算分别展示，不合并问题数量；结果不证明文章中的外部事实真实。
 
+## 页面与参赛材料
+
+![TruthLens新版工作台](docs/evidence/ui-refresh/01-home.png)
+
+- [作品介绍与技术报告](docs/submission/TruthLens-report-20261114.pdf)：10页PDF，更新至2026年11月14日。
+- [参赛材料入口](docs/submission/README.md)：报告、三组AI协作、复现与截图的对应位置和剩余事项。
+- [三组AI协作记录](docs/evidence/ai-collaboration/先读我.md)：结构化审查、独立数值校验、示例与界面交互。
+
 ## 快速复现（Windows PowerShell）
 
 ### 1. 准备项目与 Python
@@ -149,4 +157,4 @@ $env:PIP_CONFIG_FILE = 'NUL'
 
 项目由冯子玥从空项目开始、借助 AI 开发，未基于他人的现成项目改造；截至作者确认时，未公开发表、未获奖。所用第三方库分别遵循其自身许可。
 
-真实开发摘要见 `docs/development-log.md`，完整 AI 对话链需另行归档；摘要不替代比赛要求的完整对话。Git 历史从实际开始记录的时点保留，不补造早期提交。
+真实开发摘要见 [开发记录](docs/development-log.md)，三组AI协作对话、代码差异和截图已归档，详见 [归档说明](docs/evidence/ai-collaboration/先读我.md)。归档保留所选轮次的全部用户消息和AI对用户回复，范围与缺失证据已注明；开发摘要不替代完整对话。Git历史从实际开始记录的时点保留，不补造早期提交。
