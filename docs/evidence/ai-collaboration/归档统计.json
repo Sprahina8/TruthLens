@@ -1,0 +1,20 @@
+{
+  "groups": [
+    {
+      "group": "01-结构化审查",
+      "turns": 7,
+      "messages": 27
+    },
+    {
+      "group": "02-独立数值校验",
+      "turns": 4,
+      "messages": 13
+    },
+    {
+      "group": "03-示例与界面交互",
+      "turns": 2,
+      "messages": 8
+    }
+  ],
+  "missingAttachments": []
+}

@@ -1,0 +1,10 @@
+Looking in indexes: https://pypi.tuna.tsinghua.edu.cn/simple
+Collecting streamlit==1.67.0 (from -r requirements.txt (line 1))
+  Downloading streamlit-1.67.0-py3-none-any.whl (11.2 MB)
+     -----------                              3.1/11.2 MB 14.5 kB/s eta 0:09:17
+  WARNING: Connection interrupted while downloading.
+  WARNING: Attempting to resume incomplete download (3.1 MB/11.2 MB, attempt 1)
+  WARNING: Retrying (Retry(total=0, connect=None, read=None, redirect=None, status=None)) after connection broken by 'ReadTimeoutError("HTTPSConnectionPool(host='pypi.tuna.tsinghua.edu.cn', port=443): Read timed out. (read timeout=30.0)")': /packages/58/c4/59f60e52e8f679488bf0caecbe3a8469af1d3d72c352bb0f306915a3e667/streamlit-1.67.0-py3-none-any.whl
+  WARNING: Attempting to resume incomplete download (3.1 MB/11.2 MB, attempt 2)
+  WARNING: Retrying (Retry(total=0, connect=None, read=None, redirect=None, status=None)) after connection broken by 'ReadTimeoutError("HTTPSConnectionPool(host='pypi.tuna.tsinghua.edu.cn', port=443): Read timed out. (read timeout=30.0)")': /packages/58/c4/59f60e52e8f679488bf0caecbe3a8469af1d3d72c352bb0f306915a3e667/streamlit-1.67.0-py3-none-any.whl
+  Resuming download streamlit-1.67.0-py3-none-any.whl (3.1 MB/11.2 MB)

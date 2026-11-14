@@ -1,0 +1,10 @@
+M	README.md
+M	app.py
+M	docs/development-log.md
+A	docs/evidence/structured-review/correct-rate-result.png
+A	docs/evidence/structured-review/incorrect-rate-input.png
+A	docs/evidence/structured-review/incorrect-rate-result.png
+A	"docs/evidence/structured-review/\351\252\214\346\224\266\350\256\260\345\275\225.md"
+A	numeric_check.py
+A	tests/test_numeric_check.py
+M	tests/test_review.py

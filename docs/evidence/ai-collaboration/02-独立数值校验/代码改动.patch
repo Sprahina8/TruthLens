@@ -1,0 +1,326 @@
+diff --git a/README.md b/README.md
+index 26b2c53..c09b42f 100644
+--- a/README.md
++++ b/README.md
+@@ -10,8 +10,9 @@
+ - 在当前页面会话中保留结果；文章修改后提示重新审查，避免混用旧结果。
+ - 在侧栏输入密钥，并对缺失或明显不完整的密钥给出提示。
+ - API 失败时显示经过密钥脱敏的诊断信息。
++- 使用本地 Python 独立核验支持句式中的通过率，显示算式、原文比例及一致性；支持无需密钥的“仅校验数字”。
+ 
+-当前审查由模型完成；尚未接入外部事实检索或独立的 Python 数值校验，结果需人工复核。
++逻辑审查由模型完成；支持句式中的数值校验由 Python 直接从原文提取数据并计算。尚未接入外部事实检索，结果需人工复核。
+ 
+ ## 本地运行（Windows PowerShell）
+ 
+@@ -35,7 +36,17 @@ python -m venv .venv
+ 输入：共有10人参加测试，其中8人通过，因此通过率为90%。
+ 
+ 预期：指出通过率应为80%，引用原文并给出修改建议。
+-旧版文本输出已使用该示例完成一次真实调用验证。新版结构化展示已加入离线模拟测试，仍需在页面上进行真实 API 验收。模型输出措辞可能变化，该案例不代表整体准确率。
++结构化展示已由用户在真实页面验收：90% 示例显示1个数字冲突；按测试步骤改成80%后，结果截图显示0个疑似问题。证据及可见范围说明见 docs/evidence/structured-review/验收记录.md。这些案例不代表整体准确率。
++
++## 独立数值校验
++
++输入上述例句，点击“仅校验数字（无需密钥）”。预期显示：`8 ÷ 10 × 100% = 80%`，并指出原文90%不一致。改为80%后再次校验，预期显示数值一致。
++
++目前按完整句式匹配：`共有N人参加测试，其中M人通过，因此通过率为P%。` 也支持“共/总计”“参与”“考试/考核”等已定义变体。人数为阿拉伯整数（最多12位），百分比最多6位小数；按原文百分比的小数位四舍五入比较。支持的每个完整句子独立计算，不跨句拼接数据。
++
++跨句、多个群体混合、近似或否定表述、中文数字、其他比例暂不自动判断；未匹配不代表数字正确。总人数为0、通过人数超过总人数或百分比大于100时提示数据异常。校验只说明算术关系，不证明人数真实。
++
++“开始智能审查”也会执行本地校验；AI问题数量与独立校验分别展示，不合并计数。API失败不会清除已经计算出的本地结果。数值规则和计算代码见 numeric_check.py。
+ 
+ ## 离线测试
+ 
+@@ -43,7 +54,7 @@ python -m venv .venv
+ python -m unittest discover -s tests -v
+ ```
+ 
+-测试使用模拟 API 返回值，不使用真实密钥，不产生 API 费用，验证结果展示、空结果、引用不匹配、拒绝/不完整响应及旧结果处理。它不衡量模型的真实判断质量或账户的接口权限。
++数值测试执行真实的本地计算；AI相关测试使用模拟 API 返回值，不使用真实密钥，不产生 API 费用。测试覆盖四舍五入、异常人数、不支持句式、结果展示、无密钥本地校验、引用不匹配及失败处理等。它不衡量模型的真实判断质量或账户的接口权限。
+ 
+ 结构化字段在 review.py 定义，按 [OpenAI 官方结构化输出文档](https://developers.openai.com/api/docs/guides/structured-outputs?api-mode=responses) 接入 Responses API。
+ 
+diff --git a/app.py b/app.py
+index 864939e..30a68b5 100644
+--- a/app.py
++++ b/app.py
+@@ -7,6 +7,7 @@ import streamlit as st
+ from openai import OpenAI
+ 
+ from review import ReviewReport, ReviewUnavailable, review_article
++from numeric_check import EXAMPLE, SCOPE, check_pass_rates
+ 
+ 
+ def safe_error_details(error, client=None):
+@@ -94,6 +95,9 @@ article = st.text_area(
+ 
+ if st.button("🔍 开始智能审查"):
+     st.session_state.pop("review_result", None)
++    st.session_state.pop("numeric_article", None)
++    if article.strip():
++        st.session_state["numeric_article"] = article
+     if not article.strip():
+         st.warning("请先输入需要分析的文章！")
+     elif len(api_key) < 20:
+@@ -121,6 +125,37 @@ if st.button("🔍 开始智能审查"):
+                     st.code(safe_error_details(e, client), language="text")
+ 
+ 
++if st.button("🧮 仅校验数字（无需密钥）", key="check_numbers"):
++    st.session_state.pop("numeric_article", None)
++    if article.strip():
++        st.session_state["numeric_article"] = article
++    else:
++        st.warning("请先输入需要校验的文章！")
++
++with st.expander("数值校验支持哪些句式？"):
++    st.text(SCOPE)
++    st.text("示例：" + EXAMPLE)
++
++numeric_article = st.session_state.get("numeric_article")
++if numeric_article is not None:
++    if numeric_article != article:
++        st.info("文章已修改，请重新审查或校验数字，查看当前文章的结果。")
++    else:
++        checks = check_pass_rates(numeric_article)
++        st.subheader("独立数值校验")
++        st.caption("由本地 Python 根据原文计算，无需 API。此处结果与下方 AI 判断分别展示。")
++        if not checks:
++            st.caption("暂未匹配支持的完整句式，不能据此判断文章中的数字正确。展开上方说明查看示例。")
++        else:
++            labels = {"match": "✅ 数值一致", "mismatch": "❌ 数值不一致", "invalid": "⚠️ 数据无法计算"}
++            for index, check in enumerate(checks, start=1):
++                with st.container(border=True):
++                    st.markdown(f"**数值校验 {index} · {labels[check.status]}**")
++                    st.text("原文：" + check.quote)
++                    if check.formula:
++                        st.code(check.formula, language="text")
++                    st.text(check.explanation)
++
+ saved_result = st.session_state.get("review_result")
+ if saved_result is not None:
+     if saved_result["article"] != article:
+@@ -128,12 +163,12 @@ if saved_result is not None:
+     else:
+         report = ReviewReport.model_validate(saved_result["report"])
+         st.success("智能审查完成！")
+-        st.subheader("审查结论")
++        st.subheader("AI 审查结论")
+         st.text(report.summary)
+         st.caption("结果仅针对当前文章中的逻辑与表达，未核验外部事实，请结合原文人工复核。")
+-        st.metric("发现的疑似问题", len(report.issues))
++        st.metric("AI 发现的疑似问题", len(report.issues))
+         if not report.issues:
+-            st.info("未发现明显逻辑问题。这不代表文章中的所有事实均已证实。")
++            st.info("AI 未发现明显逻辑问题。请同时查看独立数值校验；这不代表文章中的所有事实均已证实。")
+         for number, issue in enumerate(report.issues, start=1):
+             with st.container(border=True):
+                 st.subheader(f"问题 {number} · {issue.category}")
+diff --git a/numeric_check.py b/numeric_check.py
+new file mode 100644
+index 0000000..3fd0304
+--- /dev/null
++++ b/numeric_check.py
+@@ -0,0 +1,81 @@
++"""Conservative, local arithmetic checks for explicitly supported sentences.
++
++No model output is trusted as operands. Each matched sentence must contain the
++complete total / passed / rate relationship. Unsupported sentences are skipped.
++"""
++
++from dataclasses import dataclass
++from decimal import Decimal, ROUND_HALF_UP, localcontext
++import re
++from typing import Literal
++
++
++EXAMPLE = "共有10人参加测试，其中8人通过，因此通过率为90%。"
++SCOPE = (
++    "目前支持同一句中的“共有/共/总计 N 人参加测试/考试/考核，"
++    "其中 M 人通过，因此通过率为 P%”。人数使用阿拉伯整数；"
++    "按原文百分比的小数位四舍五入比较。跨句数据、中文数字、"
++    "近似值、多个群体及其他比例暂不自动判断。"
++)
++
++# Full-sentence matching deliberately avoids combining unrelated populations,
++# negations, quotations used as counterexamples, or values in other sentences.
++_PASS_RATE = re.compile(
++    r"(?:本次(?:测试|考试|考核)\s*[，,]?\s*)?"
++    r"(?:共有|共|总计)\s*(?P<total>[0-9]{1,12})\s*人\s*"
++    r"(?:参加|参与)\s*(?:测试|考试|考核)\s*[，,]\s*"
++    r"其中\s*(?P<passed>[0-9]{1,12})\s*人\s*通过\s*[，,]\s*"
++    r"(?:因此|所以|故)?\s*通过率\s*(?:为|是|[:：])\s*"
++    r"(?P<rate>[0-9]{1,3}(?:\.[0-9]{1,6})?)\s*[%％]"
++)
++
++
++@dataclass(frozen=True)
++class NumericCheck:
++    quote: str
++    status: Literal["match", "mismatch", "invalid"]
++    formula: str
++    explanation: str
++
++
++def check_pass_rates(article: str) -> list[NumericCheck]:
++    results = []
++    # Do not split on '.', which may be part of a decimal percentage.
++    for sentence in re.split(r"[。！？；;\r\n]+", article):
++        sentence = sentence.strip()
++        match = _PASS_RATE.fullmatch(sentence)
++        if match is None:
++            continue
++        total = int(match["total"])
++        passed = int(match["passed"])
++        claimed = Decimal(match["rate"])
++        if total == 0:
++            results.append(NumericCheck(sentence, "invalid", "", "总人数为0，无法计算通过率。"))
++            continue
++        if passed > total or claimed > 100:
++            results.append(NumericCheck(
++                sentence, "invalid", "",
++                "数据范围不合理：通过人数不能超过总人数，通过率不能超过100%。",
++            ))
++            continue
++        with localcontext() as ctx:
++            ctx.prec = 50
++            calculated = Decimal(passed) / Decimal(total) * 100
++            quantum = Decimal(1).scaleb(claimed.as_tuple().exponent)
++            rounded = calculated.quantize(quantum, rounding=ROUND_HALF_UP)
++            sign = "=" if calculated == rounded else "≈"
++            formula = f"{passed} ÷ {total} × 100% {sign} {rounded:f}%"
++            if rounded == claimed:
++                explanation = (
++                    f"原文为{claimed:f}%，按原文小数位四舍五入后与计算结果一致。"
++                    "这只验证算术关系，不证明人数数据真实。"
++                )
++                status = "match"
++            else:
++                explanation = (
++                    f"原文为{claimed:f}%，按原文小数位四舍五入应为{rounded:f}%。"
++                    "请核对人数或修改通过率。"
++                )
++                status = "mismatch"
++        results.append(NumericCheck(sentence, status, formula, explanation))
++    return results
+diff --git a/tests/test_numeric_check.py b/tests/test_numeric_check.py
+new file mode 100644
+index 0000000..5115b5a
+--- /dev/null
++++ b/tests/test_numeric_check.py
+@@ -0,0 +1,73 @@
++import unittest
++
++from numeric_check import check_pass_rates
++
++
++def article(total, passed, rate):
++    return f"共有{total}人参加测试，其中{passed}人通过，因此通过率为{rate}%。"
++
++
++class NumericTests(unittest.TestCase):
++    def test_incorrect_rate_has_reproducible_formula(self):
++        result, = check_pass_rates(article(10, 8, 90))
++        self.assertEqual(result.status, "mismatch")
++        self.assertEqual(result.formula, "8 ÷ 10 × 100% = 80%")
++        self.assertIn("原文为90%", result.explanation)
++
++    def test_correct_zero_and_all_pass(self):
++        for total, passed, rate in [(10, 8, 80), (10, 0, 0), (10, 10, 100)]:
++            with self.subTest(total=total, passed=passed, rate=rate):
++                self.assertEqual(check_pass_rates(article(total, passed, rate))[0].status, "match")
++
++    def test_rounding_uses_claimed_precision(self):
++        for total, passed, rate in [(3, 2, "66.7"), (3, 2, "66.67"), (8, 1, "13")]:
++            with self.subTest(rate=rate):
++                result, = check_pass_rates(article(total, passed, rate))
++                self.assertEqual(result.status, "match")
++                self.assertIn("≈", result.formula)
++
++    def test_wrong_rounding_is_not_accepted(self):
++        self.assertEqual(check_pass_rates(article(3, 2, "66.6"))[0].status, "mismatch")
++
++    def test_zero_denominator_and_impossible_counts(self):
++        for total, passed, rate in [(0, 0, 0), (10, 11, 100), (10, 8, 120)]:
++            with self.subTest(total=total, passed=passed, rate=rate):
++                result, = check_pass_rates(article(total, passed, rate))
++                self.assertEqual(result.status, "invalid")
++                self.assertEqual(result.formula, "")
++
++    def test_ambiguous_or_unsupported_inputs_are_not_guessed(self):
++        examples = [
++            "共有10人参加测试。8人通过，通过率为90%。",
++            "共有10人参加测试，其中8人未通过，因此通过率为80%。",
++            "共有约10人参加测试，其中8人通过，因此通过率为80%。",
++            "共有10人参加测试，其中8人通过，因此通过率至少为70%。",
++            "共有10人参加测试，其中8人通过；另一组通过率为90%。",
++            "A组共有10人参加测试，B组有8人通过，因此通过率为80%。",
++            article(-10, 8, 80), article("10.5", 8, 80),
++            "共有十人参加测试，其中八人通过，因此通过率为80%。",
++            "错误示例：" + article(10, 8, 90),
++            "", "这篇文章没有数字。",
++        ]
++        for text in examples:
++            with self.subTest(text=text):
++                self.assertEqual(check_pass_rates(text), [])
++
++    def test_separate_complete_sentences_are_checked_independently(self):
++        results = check_pass_rates(article(10, 8, 90) + article(20, 10, 50))
++        self.assertEqual([item.status for item in results], ["mismatch", "match"])
++        self.assertIn("10 ÷ 20", results[1].formula)
++
++    def test_spacing_and_supported_variants(self):
++        text = "本次考试，共 20 人参加考试,其中 10 人通过,所以通过率为50.00％。"
++        result, = check_pass_rates(text)
++        self.assertEqual(result.status, "match")
++        self.assertEqual(result.formula, "10 ÷ 20 × 100% = 50.00%")
++
++    def test_large_counts_and_fine_precision(self):
++        result, = check_pass_rates(article(999999999999, 333333333333, "33.333333"))
++        self.assertEqual(result.status, "match")
++
++
++if __name__ == "__main__":
++    unittest.main()
+diff --git a/tests/test_review.py b/tests/test_review.py
+index de5e9a1..06884ae 100644
+--- a/tests/test_review.py
++++ b/tests/test_review.py
+@@ -120,6 +120,36 @@ class PageTests(unittest.TestCase):
+         self.assertTrue(self.page.warning)
+         self.assertFalse(self.page.success)
+ 
++    def test_local_check_works_without_key_or_api(self):
++        self.page.sidebar.text_input[0].set_value("")
++        self.page.button(key="check_numbers").click().run()
++        self.assertFalse(self.page.exception)
++        self.client.responses.parse.assert_not_called()
++        self.assertIn("8 ÷ 10 × 100% = 80%", [item.value for item in self.page.code])
++        self.assertTrue(any("数值不一致" in item.value for item in self.page.markdown))
++        self.assertFalse(self.page.error)
++
++    def test_local_check_updates_and_hides_stale_formula(self):
++        self.page.button(key="check_numbers").click().run()
++        self.page.text_area[0].set_value(ARTICLE.replace("90%", "80%")).run()
++        self.assertFalse(self.page.code)
++        self.page.button(key="check_numbers").click().run()
++        self.assertFalse(self.page.exception)
++        self.assertTrue(any("✅ 数值一致" in item.value for item in self.page.markdown))
++
++    def test_local_check_survives_api_failure(self):
++        self.client.responses.parse.side_effect = RuntimeError("test failure")
++        self.submit()
++        self.assertEqual(len(self.page.error), 1)
++        self.assertIn("8 ÷ 10 × 100% = 80%", [item.value for item in self.page.code])
++
++    def test_unsupported_sentence_is_explicit(self):
++        self.page.text_area[0].set_value("文章没有可计算的比例。")
++        self.page.button(key="check_numbers").click().run()
++        self.assertFalse(self.page.exception)
++        self.assertTrue(any("暂未匹配" in item.value for item in self.page.caption))
++        self.assertFalse(self.page.code)
++
+ 
+ if __name__ == "__main__":
+     unittest.main()

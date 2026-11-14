@@ -1,0 +1,38 @@
+test_ambiguous_or_unsupported_inputs_are_not_guessed (test_numeric_check.NumericTests.test_ambiguous_or_unsupported_inputs_are_not_guessed) ... ok
+test_correct_zero_and_all_pass (test_numeric_check.NumericTests.test_correct_zero_and_all_pass) ... ok
+test_incorrect_rate_has_reproducible_formula (test_numeric_check.NumericTests.test_incorrect_rate_has_reproducible_formula) ... ok
+test_large_counts_and_fine_precision (test_numeric_check.NumericTests.test_large_counts_and_fine_precision) ... ok
+test_rounding_uses_claimed_precision (test_numeric_check.NumericTests.test_rounding_uses_claimed_precision) ... ok
+test_separate_complete_sentences_are_checked_independently (test_numeric_check.NumericTests.test_separate_complete_sentences_are_checked_independently) ... ok
+test_spacing_and_supported_variants (test_numeric_check.NumericTests.test_spacing_and_supported_variants) ... ok
+test_wrong_rounding_is_not_accepted (test_numeric_check.NumericTests.test_wrong_rounding_is_not_accepted) ... ok
+test_zero_denominator_and_impossible_counts (test_numeric_check.NumericTests.test_zero_denominator_and_impossible_counts) ... ok
+test_cards_persist_and_edited_article_hides_old_report (test_review.PageTests.test_cards_persist_and_edited_article_hides_old_report) ... 2026-11-14 12:13:18.549 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_examples_replace_input_clear_results_and_do_not_call_api (test_review.PageTests.test_examples_replace_input_clear_results_and_do_not_call_api) ... 2026-11-14 12:13:20.754 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_failed_retry_clears_previous_success (test_review.PageTests.test_failed_retry_clears_previous_success) ... 2026-11-14 12:13:21.548 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_local_check_survives_api_failure (test_review.PageTests.test_local_check_survives_api_failure) ... 2026-11-14 12:13:22.325 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_local_check_updates_and_hides_stale_formula (test_review.PageTests.test_local_check_updates_and_hides_stale_formula) ... 2026-11-14 12:13:22.969 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_local_check_works_without_key_or_api (test_review.PageTests.test_local_check_works_without_key_or_api) ... 2026-11-14 12:13:23.756 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_missing_input_or_short_key_does_not_call_api (test_review.PageTests.test_missing_input_or_short_key_does_not_call_api) ... 2026-11-14 12:13:24.433 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_no_issues_has_explicit_message (test_review.PageTests.test_no_issues_has_explicit_message) ... 2026-11-14 12:13:25.140 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_refusal_shows_warning_without_success (test_review.PageTests.test_refusal_shows_warning_without_success) ... 2026-11-14 12:13:25.804 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_unmatched_quote_is_flagged (test_review.PageTests.test_unmatched_quote_is_flagged) ... 2026-11-14 12:13:26.469 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_unsupported_sentence_is_explicit (test_review.PageTests.test_unsupported_sentence_is_explicit) ... 2026-11-14 12:13:27.132 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_incomplete_empty_and_refusal_are_not_success (test_review.ReviewTests.test_incomplete_empty_and_refusal_are_not_success) ... ok
+test_request_and_parsed_report (test_review.ReviewTests.test_request_and_parsed_report) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 11.742s
+
+OK
