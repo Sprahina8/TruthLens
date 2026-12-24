@@ -1,0 +1,473 @@
+{
+  "date": "2026-12-18",
+  "baseline": [
+    {
+      "provider": "Crossref",
+      "id": "10.1371/journal.pone.0304807",
+      "query": "rapid advances generative tools produced",
+      "rank": null,
+      "hits": 0,
+      "count": 12
+    },
+    {
+      "provider": "Crossref",
+      "id": "10.1371/journal.pone.0305354",
+      "query": "universities schools many forms assessment",
+      "rank": null,
+      "hits": 0,
+      "count": 12
+    },
+    {
+      "provider": "Crossref",
+      "id": "10.1371/journal.pone.0272416",
+      "query": "our also suggest antitrust authorities",
+      "rank": null,
+      "hits": 0,
+      "count": 11
+    },
+    {
+      "provider": "Crossref",
+      "id": "10.1371/journal.pone.0326562",
+      "query": "our focus large trees defined",
+      "rank": null,
+      "hits": 0,
+      "count": 12
+    },
+    {
+      "provider": "Crossref",
+      "id": "10.1371/journal.pone.0341615",
+      "query": "representative city china arid western",
+      "rank": null,
+      "hits": 0,
+      "count": 12
+    },
+    {
+      "provider": "Crossref",
+      "id": "10.1371/journal.pone.0297701",
+      "query": "overall quality score oqs each",
+      "rank": null,
+      "hits": 0,
+      "count": 12
+    },
+    {
+      "provider": "OpenAlex",
+      "id": "10.1371/journal.pone.0304807",
+      "query": "rapid advances generative tools produced",
+      "rank": null,
+      "hits": 0,
+      "count": 12
+    },
+    {
+      "provider": "OpenAlex",
+      "id": "10.1371/journal.pone.0305354",
+      "query": "universities schools many forms assessment",
+      "rank": null,
+      "hits": 0,
+      "count": 12
+    },
+    {
+      "provider": "OpenAlex",
+      "id": "10.1371/journal.pone.0272416",
+      "query": "our also suggest antitrust authorities",
+      "rank": null,
+      "hits": 0,
+      "count": 12
+    },
+    {
+      "provider": "OpenAlex",
+      "id": "10.1371/journal.pone.0326562",
+      "query": "our focus large trees defined",
+      "rank": 1,
+      "hits": 87,
+      "count": 12,
+      "total": 87,
+      "kind": "摘要"
+    },
+    {
+      "provider": "OpenAlex",
+      "id": "10.1371/journal.pone.0341615",
+      "query": "representative city china arid western",
+      "rank": null,
+      "hits": 0,
+      "count": 12
+    },
+    {
+      "provider": "OpenAlex",
+      "id": "10.1371/journal.pone.0297701",
+      "query": "overall quality score oqs each",
+      "rank": null,
+      "hits": 0,
+      "count": 12
+    },
+    {
+      "provider": "PLOS 开放期刊",
+      "id": "10.1371/journal.pone.0304807",
+      "query": "rapid advances generative tools produced",
+      "rank": null,
+      "hits": 0,
+      "count": 12
+    },
+    {
+      "provider": "PLOS 开放期刊",
+      "id": "10.1371/journal.pone.0305354",
+      "query": "universities schools many forms assessment",
+      "rank": null,
+      "hits": 0,
+      "count": 12
+    },
+    {
+      "provider": "PLOS 开放期刊",
+      "id": "10.1371/journal.pone.0272416",
+      "query": "our also suggest antitrust authorities",
+      "rank": 2,
+      "hits": 90,
+      "count": 12,
+      "total": 143,
+      "kind": "期刊正文"
+    },
+    {
+      "provider": "PLOS 开放期刊",
+      "id": "10.1371/journal.pone.0326562",
+      "query": "our focus large trees defined",
+      "rank": 1,
+      "hits": 41,
+      "count": 12,
+      "total": 87,
+      "kind": "期刊正文"
+    },
+    {
+      "provider": "PLOS 开放期刊",
+      "id": "10.1371/journal.pone.0341615",
+      "query": "representative city china arid western",
+      "rank": 3,
+      "hits": 64,
+      "count": 12,
+      "total": 133,
+      "kind": "期刊正文"
+    },
+    {
+      "provider": "PLOS 开放期刊",
+      "id": "10.1371/journal.pone.0297701",
+      "query": "overall quality score oqs each",
+      "rank": 2,
+      "hits": 109,
+      "count": 12,
+      "total": 128,
+      "kind": "期刊正文"
+    },
+    {
+      "provider": "Crossref",
+      "id": "10.11821/dlxb202306008",
+      "query": "高铁枢 铁枢纽 枢纽是 纽是引 是引导",
+      "rank": null,
+      "hits": 0,
+      "count": 12
+    },
+    {
+      "provider": "Crossref",
+      "id": "10.18306/dlkxjz.2026.08.007",
+      "query": "基于人 于人口 人口迁 口迁徙 迁徙数",
+      "rank": null,
+      "hits": 0,
+      "count": 12
+    },
+    {
+      "provider": "Crossref",
+      "id": "10.11821/dlxb201412009",
+      "query": "在中国 中国区 国区域 区域经 域经济",
+      "rank": null,
+      "hits": 0,
+      "count": 12
+    },
+    {
+      "provider": "OpenAlex",
+      "id": "10.11821/dlxb202306008",
+      "query": "高铁枢 铁枢纽 枢纽是 纽是引 是引导",
+      "rank": null,
+      "hits": 0,
+      "count": 12
+    },
+    {
+      "provider": "OpenAlex",
+      "id": "10.18306/dlkxjz.2026.08.007",
+      "query": "基于人 于人口 人口迁 口迁徙 迁徙数",
+      "rank": null,
+      "hits": 0,
+      "count": 12
+    },
+    {
+      "provider": "OpenAlex",
+      "id": "10.11821/dlxb201412009",
+      "query": "在中国 中国区 国区域 区域经 域经济",
+      "rank": null,
+      "hits": 0,
+      "count": 12
+    },
+    {
+      "provider": "PLOS 开放期刊",
+      "id": "10.11821/dlxb202306008",
+      "query": "高铁枢 铁枢纽 枢纽是 纽是引 是引导",
+      "rank": null,
+      "hits": 0,
+      "fallback": "高铁枢",
+      "count": 0
+    },
+    {
+      "provider": "PLOS 开放期刊",
+      "id": "10.18306/dlkxjz.2026.08.007",
+      "query": "基于人 于人口 人口迁 口迁徙 迁徙数",
+      "rank": null,
+      "hits": 0,
+      "fallback": "基于人",
+      "count": 0
+    },
+    {
+      "provider": "PLOS 开放期刊",
+      "id": "10.11821/dlxb201412009",
+      "query": "在中国 中国区 国区域 区域经 域经济",
+      "rank": null,
+      "hits": 0,
+      "fallback": "在中国",
+      "count": 0
+    }
+  ],
+  "rows": [
+    {
+      "provider": "Crossref",
+      "id": "10.1371/journal.pone.0304807",
+      "query": "generative excitement advances produced academic",
+      "rank": null,
+      "hits": 0,
+      "count": 12
+    },
+    {
+      "provider": "Crossref",
+      "id": "10.1371/journal.pone.0305354",
+      "query": "universities invigilation assessment coursework completed",
+      "rank": null,
+      "hits": 0,
+      "count": 12
+    },
+    {
+      "provider": "Crossref",
+      "id": "10.1371/journal.pone.0272416",
+      "query": "acquisitions authorities competitors antitrust messaging",
+      "rank": null,
+      "hits": 0,
+      "count": 12
+    },
+    {
+      "provider": "Crossref",
+      "id": "10.1371/journal.pone.0326562",
+      "query": "exceeding diameter defined canopy meters",
+      "rank": null,
+      "hits": 0,
+      "count": 12
+    },
+    {
+      "provider": "Crossref",
+      "id": "10.1371/journal.pone.0341615",
+      "query": "representative socioeconomic multi-source statistics analysis",
+      "rank": null,
+      "hits": 0,
+      "count": 12
+    },
+    {
+      "provider": "Crossref",
+      "id": "10.1371/journal.pone.0297701",
+      "query": "determined adequately components consort-a checklist",
+      "rank": null,
+      "hits": 0,
+      "count": 12
+    },
+    {
+      "provider": "OpenAlex",
+      "id": "10.1371/journal.pone.0304807",
+      "query": "generative excitement advances produced academic",
+      "rank": 1,
+      "hits": 104,
+      "count": 12,
+      "total": 104,
+      "kind": "摘要"
+    },
+    {
+      "provider": "OpenAlex",
+      "id": "10.1371/journal.pone.0305354",
+      "query": "universities invigilation assessment coursework completed",
+      "rank": 1,
+      "hits": 92,
+      "count": 12,
+      "total": 92,
+      "kind": "摘要"
+    },
+    {
+      "provider": "OpenAlex",
+      "id": "10.1371/journal.pone.0272416",
+      "query": "acquisitions authorities competitors antitrust messaging",
+      "rank": null,
+      "hits": 0,
+      "count": 12
+    },
+    {
+      "provider": "OpenAlex",
+      "id": "10.1371/journal.pone.0326562",
+      "query": "exceeding diameter defined canopy meters",
+      "rank": null,
+      "hits": 0,
+      "count": 12
+    },
+    {
+      "provider": "OpenAlex",
+      "id": "10.1371/journal.pone.0341615",
+      "query": "representative socioeconomic multi-source statistics analysis",
+      "rank": null,
+      "hits": 0,
+      "count": 12
+    },
+    {
+      "provider": "OpenAlex",
+      "id": "10.1371/journal.pone.0297701",
+      "query": "determined adequately components consort-a checklist",
+      "rank": null,
+      "hits": 0,
+      "count": 12
+    },
+    {
+      "provider": "PLOS 开放期刊",
+      "id": "10.1371/journal.pone.0304807",
+      "query": "generative excitement advances produced academic",
+      "rank": 1,
+      "hits": 104,
+      "count": 12,
+      "total": 104,
+      "kind": "期刊正文"
+    },
+    {
+      "provider": "PLOS 开放期刊",
+      "id": "10.1371/journal.pone.0305354",
+      "query": "universities invigilation assessment coursework completed",
+      "rank": 1,
+      "hits": 92,
+      "count": 4,
+      "total": 92,
+      "kind": "期刊正文"
+    },
+    {
+      "provider": "PLOS 开放期刊",
+      "id": "10.1371/journal.pone.0272416",
+      "query": "acquisitions authorities competitors antitrust messaging",
+      "rank": 1,
+      "hits": 143,
+      "count": 1,
+      "total": 143,
+      "kind": "期刊正文"
+    },
+    {
+      "provider": "PLOS 开放期刊",
+      "id": "10.1371/journal.pone.0326562",
+      "query": "exceeding diameter defined canopy meters",
+      "rank": 1,
+      "hits": 87,
+      "count": 12,
+      "total": 87,
+      "kind": "期刊正文"
+    },
+    {
+      "provider": "PLOS 开放期刊",
+      "id": "10.1371/journal.pone.0341615",
+      "query": "representative socioeconomic multi-source statistics analysis",
+      "rank": 1,
+      "hits": 133,
+      "count": 12,
+      "total": 133,
+      "kind": "期刊正文"
+    },
+    {
+      "provider": "PLOS 开放期刊",
+      "id": "10.1371/journal.pone.0297701",
+      "query": "determined adequately components consort-a checklist",
+      "rank": 1,
+      "hits": 128,
+      "count": 2,
+      "total": 128,
+      "kind": "期刊正文"
+    },
+    {
+      "provider": "Crossref",
+      "id": "10.11821/dlxb202306008",
+      "query": "高铁枢纽 引导城市空间发展 重要要素之一",
+      "rank": null,
+      "hits": 0,
+      "count": 12
+    },
+    {
+      "provider": "Crossref",
+      "id": "10.18306/dlkxjz.2026.08.007",
+      "query": "人口迁徙数据 百度指数 铁路班次数据 人口 信息",
+      "rank": null,
+      "hits": 0,
+      "count": 11
+    },
+    {
+      "provider": "Crossref",
+      "id": "10.11821/dlxb201412009",
+      "query": "中国区域经济一体化进 背景下 高速铁路 城市空间相互作用强度 影响",
+      "rank": null,
+      "hits": 0,
+      "count": 11
+    },
+    {
+      "provider": "OpenAlex",
+      "id": "10.11821/dlxb202306008",
+      "query": "高铁枢纽 引导城市空间发展 重要要素之一",
+      "rank": null,
+      "hits": 0,
+      "count": 12
+    },
+    {
+      "provider": "OpenAlex",
+      "id": "10.18306/dlkxjz.2026.08.007",
+      "query": "人口迁徙数据 百度指数 铁路班次数据 人口 信息",
+      "rank": 1,
+      "hits": 32,
+      "count": 12,
+      "total": 32,
+      "kind": "摘要"
+    },
+    {
+      "provider": "OpenAlex",
+      "id": "10.11821/dlxb201412009",
+      "query": "中国区域经济一体化进 背景下 高速铁路 城市空间相互作用强度 影响",
+      "rank": null,
+      "hits": 0,
+      "count": 12
+    },
+    {
+      "provider": "PLOS 开放期刊",
+      "id": "10.11821/dlxb202306008",
+      "query": "高铁枢纽 引导城市空间发展 重要要素之一",
+      "rank": null,
+      "hits": 0,
+      "fallback": "高铁枢纽",
+      "count": 0
+    },
+    {
+      "provider": "PLOS 开放期刊",
+      "id": "10.18306/dlkxjz.2026.08.007",
+      "query": "人口迁徙数据 百度指数 铁路班次数据 人口 信息",
+      "rank": null,
+      "hits": 0,
+      "fallback": "人口迁徙数据",
+      "count": 0
+    },
+    {
+      "provider": "PLOS 开放期刊",
+      "id": "10.11821/dlxb201412009",
+      "query": "中国区域经济一体化进 背景下 高速铁路 城市空间相互作用强度 影响",
+      "rank": null,
+      "hits": 0,
+      "fallback": "中国区域经济一体化进",
+      "count": 0
+    }
+  ]
+}
