@@ -1,8 +1,0 @@
-Looking in indexes: https://pypi.tuna.tsinghua.edu.cn/simple
-Looking in links: c:\Users\冯子玥\Documents\Codex\2026-11-12\referenced-chatgpt-conversation-this-is-an\work\reproduction-2026-11-14\wheelhouse
-Collecting streamlit==1.67.0 (from -r requirements.txt (line 1))
-  Downloading streamlit-1.67.0-py3-none-any.whl (11.2 MB)
-                                              0.3/11.2 MB ? eta -:--:--
-  WARNING: Connection interrupted while downloading.
-  WARNING: Attempting to resume incomplete download (262 kB/11.2 MB, attempt 1)
-  Resuming download streamlit-1.67.0-py3-none-any.whl (262 kB/11.2 MB)

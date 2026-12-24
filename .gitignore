@@ -1,22 +1,6 @@
-# Local credentials
-.env
-.env.*
-!.env.example
-.streamlit/secrets.toml
-*.pem
-*.key
-
-# Python environments and caches
-.venv/
-venv/
-env/
+.journal-cache/
+.chinese-text/
+.local-nlp/
+.pdf-runtime/
 __pycache__/
-*.py[cod]
-.pytest_cache/
-
-# Local editor and runtime files
-.vscode/
-.idea/
-*.log
-.DS_Store
-Thumbs.db
+*.pyc
